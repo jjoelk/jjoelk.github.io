@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 364" width="840" height="364">
+  <defs>
+    <marker id="sh-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L8.5 5 1 8.5z" fill="#5C5C56"/>
+    </marker>
+    <marker id="sh-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L8.5 5 1 8.5z" fill="#1B4D7A"/>
+    </marker>
+    <marker id="sh-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L8.5 5 1 8.5z" fill="#1F6E50"/>
+    </marker>
+  </defs>
+
+  <rect width="840" height="364" fill="#FFFFFF"/>
+
+  <text x="28" y="30" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#63635C" letter-spacing="0.8">FIGURE 2 · SHADOW WRITE-ONCE STORAGE &amp; QUERY PATH (16 GB RAM CEILING)</text>
+  <line x1="28" y1="42" x2="812" y2="42" stroke="#E4E1D9" stroke-width="1"/>
+
+  <text x="28" y="64" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#63635C" letter-spacing="0.6">OFFLINE COMPACTION PATH  (BATCHED EXTERNAL SORT · FILE ORDER = TRANSACTION ORDER)</text>
+
+  <!-- Node 1: Raw dumps (x=28, w=146) -->
+  <rect x="28" y="76" width="146" height="116" rx="5" fill="#F7F6F2" stroke="#D5D2C8" stroke-width="1"/>
+  <text x="40" y="96" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="600" fill="#63635C">RAW DUMPS</text>
+  <text x="40" y="123" font-family="Charter, Georgia, serif" font-size="21" font-weight="700" fill="#151513">2.603 TB</text>
+  <text x="40" y="144" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#52524C">~33B raw lines</text>
+  <text x="40" y="162" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#63635C">5–10 hr brute scan</text>
+  <text x="40" y="179" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="9.8" fill="#1B4D7A">before SHADOW</text>
+
+  <line x1="174" y1="134" x2="196" y2="134" stroke="#5C5C56" stroke-width="1.4" marker-end="url(#sh-arr-ink)"/>
+
+  <!-- Node 2: Canonicalize (x=200, w=164) -->
+  <rect x="200" y="76" width="164" height="116" rx="5" fill="#F7F6F2" stroke="#D5D2C8" stroke-width="1"/>
+  <text x="212" y="96" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="600" fill="#63635C">CANONICALIZE</text>
+  <text x="212" y="119" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" fill="#151513">Normalize &amp; Dedup</text>
+  <text x="212" y="140" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#52524C">· Public Suffix domains</text>
+  <text x="212" y="158" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#52524C">· Byte-order sort</text>
+  <text x="212" y="178" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" fill="#1B4D7A">13.5× collapse</text>
+
+  <line x1="364" y1="134" x2="386" y2="134" stroke="#1B4D7A" stroke-width="1.4" marker-end="url(#sh-arr-blue)"/>
+
+  <!-- Node 3: STEP 1 Indexes (x=390, w=224 — generous inner pill width=200) -->
+  <rect x="390" y="76" width="224" height="116" rx="5" fill="#F4F7FA" stroke="#1B4D7A" stroke-width="1.4"/>
+  <text x="402" y="96" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#1B4D7A">STEP 1 · INDEX FIRST (79 GB)</text>
+  <rect x="402" y="108" width="200" height="32" rx="3" fill="#FFFFFF" stroke="#C9D8E6" stroke-width="1"/>
+  <text x="411" y="128" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#151513"><tspan font-weight="700">url</tspan> · 4,096 buckets (45 GB)</text>
+  <rect x="402" y="147" width="200" height="32" rx="3" fill="#FFFFFF" stroke="#C9D8E6" stroke-width="1"/>
+  <text x="411" y="167" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#151513"><tspan font-weight="700">email</tspan> · 4,096 buckets (34 GB)</text>
+
+  <line x1="614" y1="134" x2="636" y2="134" stroke="#5C5C56" stroke-width="1.4" marker-end="url(#sh-arr-ink)"/>
+
+  <!-- Node 4: STEP 2 Master (x=640, w=172) -->
+  <rect x="640" y="76" width="172" height="116" rx="5" fill="#F7F6F2" stroke="#B8B4A8" stroke-width="1"/>
+  <text x="652" y="96" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#52524C">STEP 2 · MASTER (114 GB)</text>
+  <text x="652" y="119" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" fill="#151513">Atomic Commit</text>
+  <text x="652" y="140" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#52524C">256 sorted shards</text>
+  <text x="652" y="158" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#151513">4.19B canonical records</text>
+  <text x="652" y="178" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#63635C">Crash → repairable dup</text>
+
+  <!-- Dashed separator cleanly leaving open channel around green arrow (x=502) -->
+  <line x1="28" y1="214" x2="482" y2="214" stroke="#E4E1D9" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="522" y1="214" x2="812" y2="214" stroke="#E4E1D9" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Query arrow EXPLICITLY exiting from STEP 1 INDEXES ONLY (x=502) with clear whitespace -->
+  <path d="M502 192v54" fill="none" stroke="#1F6E50" stroke-width="1.8" marker-end="url(#sh-arr-green)"/>
+
+  <!-- Lane 2 heading cleanly to the left of x=502 (ends ~x=370) -->
+  <text x="28" y="236" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#1F6E50" letter-spacing="0.5">ONLINE QUERY PATH  (READS STEP 1 BUCKETS ONLY)</text>
+
+  <!-- Online Query Box (x=28, w=590) -->
+  <rect x="28" y="248" width="590" height="92" rx="5" fill="#F1F7F4" stroke="#1F6E50" stroke-width="1.3"/>
+  <text x="44" y="272" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="600" fill="#151513">Direct file-path lookup: hash(domain) → open 1 gzip bucket</text>
+  <text x="44" y="296" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#3A3A36">url_domain (service)  |  email_domain (identity)</text>
+  <text x="44" y="320" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.8" fill="#52524C">Typical read: single-digit MB (outlier: gmail.com skews one bucket to 16.81 GB)</text>
+
+  <!-- Result badge cleanly placed top-right inside Query box with zero overlap -->
+  <rect x="478" y="259" width="126" height="36" rx="4" fill="#1F6E50"/>
+  <text x="541" y="281" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">0.38s warm</text>
+
+  <!-- Cold Master isolation box -->
+  <rect x="640" y="248" width="172" height="92" rx="5" fill="#FAF9F6" stroke="#DFDCD3" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="652" y="271" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#63635C">COLD MASTER STORE</text>
+  <text x="652" y="292" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#52524C">Never touched by queries.</text>
+  <text x="652" y="311" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#63635C">Used only for compaction</text>
+  <text x="652" y="328" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#63635C">and future re-indexing.</text>
+</svg>

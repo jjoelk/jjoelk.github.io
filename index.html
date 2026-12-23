@@ -3,97 +3,234 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3efe4">
-  <title>Jeremyah Joel — Security Research & AI Engineering</title>
-  <meta name="description" content="Security researcher and founding engineer at VigilX. AI experiments, reported security findings, and a Google Cloud Armor investigation that led to a global patch.">
+  <meta name="theme-color" content="#FAF9F6">
+  <title>Jeremyah Joel — Security Research &amp; Systems Engineering</title>
+  <meta name="description" content="Security researcher and founding engineer on VigilX (side project). Investigated a Google Cloud Armor Classic Application Load Balancer flaw with the GovTech Edu team (patched globally by Google), built SHADOW over 4.19 billion credential records on a 16 GB Mac Mini, and reported 15+ findings over six months of wider security research.">
   <link rel="canonical" href="https://jjoelk.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jeremyah Joel — Security Research & AI Engineering">
-  <meta property="og:description" content="Founding engineer, security researcher, and AI builder. The ideas, decisions, and results behind the work.">
+  <meta property="og:title" content="Jeremyah Joel — Security Research &amp; Systems Engineering">
+  <meta property="og:description" content="Tracing quiet failures in production systems, and engineering security tools around real hardware and verification limits.">
   <meta property="og:url" content="https://jjoelk.github.io/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Jeremyah Joel","url":"https://jjoelk.github.io/","sameAs":["https://www.linkedin.com/in/jeremyahjoel","https://github.com/jjoelk","https://jo14.medium.com/"]}
+  {"@context":"https://schema.org","@type":"Person","name":"Jeremyah Joel","url":"https://jjoelk.github.io/","sameAs":["https://www.linkedin.com/in/jeremyahjoel","https://github.com/jjoelk","https://jo14.medium.com/","https://www.vigilx.io/"]}
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header page-width" id="top">
-    <a class="wordmark" href="#top" aria-label="Jeremyah Joel, back to top">jj<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Research</a><a href="#writing">Writing</a><a href="#elsewhere">Elsewhere</a></nav>
+    <a class="wordmark" href="#top">Jeremyah Joel</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#writing">Writing</a>
+      <a href="#links">Links</a>
+    </nav>
   </header>
 
-  <main id="main">
-    <section class="introduction page-width" id="about" aria-labelledby="name">
-      <p class="overline">Security researcher & founding engineer</p>
-      <h1 id="name">Jeremyah Joel<span>.</span></h1>
-      <div class="intro-layout">
-      <div class="intro-content">
-      <div class="intro-copy">
-        <p>In my small personal lab, I research AI and security. As a founding engineer at <a href="https://www.vigilx.io/" target="_blank" rel="noopener noreferrer">VigilX</a>, our side project, I turn that research into tools for investigating complex software.</p>
-        <p>I write about the decisions behind that work: what evidence a model missed, which assumption broke a system, and when changing the question led to a better design.</p>
-        <p class="intro-note">With the GovTech Edu team, I helped investigate a <a href="#armor-title">Google Cloud Armor flaw that led to a global patch</a>. More recently, my research has found high-impact issues in heavily audited open-source systems.</p>
+  <main id="main" class="page-width">
+    <section class="masthead" id="about" aria-labelledby="intro-title">
+      <p class="eyebrow">Security Research &amp; Systems Engineering</p>
+      <h1 id="intro-title">Tracing quiet failures in production systems, and engineering tools around real limits.</h1>
+      <p class="lead">I work where security research meets systems engineering: tracking down subtle cloud-infrastructure bugs, building data pipelines under strict memory limits, and engineering <a href="https://www.vigilx.io/" target="_blank" rel="noopener noreferrer">VigilX</a> (our side project) to keep AI-assisted code audits structured, resumable, and human-reviewed.</p>
+      <p class="background-note">My background spans offensive security, cloud detection, and security automation across digital banking, fintech, and national education platforms serving tens of millions of users—starting in consulting for 10+ financial institutions before building internal red-team and cloud monitoring capabilities from scratch.</p>
+      <ul class="inline-links" aria-label="Public profiles">
+        <li><a href="https://github.com/jjoelk" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://jo14.medium.com/" target="_blank" rel="noopener noreferrer">Medium <span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.vigilx.io/" target="_blank" rel="noopener noreferrer">VigilX <span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/jeremyahjoel" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
+
+    <section class="work-section" id="work" aria-labelledby="work-heading">
+      <div class="section-label-row">
+        <h2 id="work-heading">Selected work</h2>
+        <p>Three projects written up in full—covering the problem, the design trade-offs, and where each system still has limits.</p>
       </div>
-      </div>
-      <div class="intro-art" aria-hidden="true"><img src="assets/art/investigation.svg" alt="" width="400" height="400"></div>
+
+      <!-- 01: Google Cloud Armor -->
+      <article class="case-study" id="cloud-armor" aria-labelledby="armor-title">
+        <header class="case-header">
+          <div class="case-meta">
+            <span>01 · Cloud Security Investigation</span>
+            <time datetime="2024-11-04">November 2024</time>
+          </div>
+          <h3 id="armor-title">A silent Google Cloud Armor firewall bypass, fixed worldwide.</h3>
+          <p class="case-deck">Identical web attacks were blocked one moment and executed the next—while Google Cloud’s own logs showed zero difference.</p>
+        </header>
+
+        <div class="case-prose">
+          <p>At GovTech Edu, our team noticed a troubling contradiction in production traffic: the same attack payload returned <code>403</code> (blocked) on some requests and <code>200</code> (succeeded) on others, yet Cloud Logging recorded both identically. Because standard log monitoring could not distinguish a stopped probe from a live bypass, we spent months inspecting our application code, dependencies, server settings, and runtimes until a clean split emerged: Go services executed the payload, while stricter PHP and Python runtimes rejected the request outright.</p>
+          <p>The root cause sat in how <strong>Classic Application Load Balancers</strong> (<code>GFEv2</code>) parsed <strong>HTTP/2</strong> requests. Older HTTP/1.1 rejects an unencoded space inside a URL as malformed, but HTTP/2 transmits request paths inside binary headers (<code>:path</code>), letting a raw space through. Cloud Armor stopped checking the query parameter at that space and passed the request, bypassing preconfigured ModSecurity web-firewall rules on <code>GET</code> requests, while Go backends parsed and executed everything after it. Our team delivered a reproducible proof of concept on July 31, 2024; Google confirmed the root cause and rolled out a <strong>global patch</strong> on October 20, 2024.</p>
+        </div>
+
+        <figure class="case-diagram">
+          <div class="diagram-scroll" tabindex="0" aria-label="Scrollable Figure 1 diagram">
+            <img src="assets/art/cloud-armor-bypass.svg" alt="Diagram of an HTTP/2 HEADERS frame with a raw space inside a query parameter: Cloud Armor GFEv2 stops inspecting at the space and passes the request with logs matching blocked traffic, a Go backend executes the full payload with HTTP 200 OK, while RFC-3986-strict PHP and Python backends reject it with 400 or 502. Footer shows the disclosure timeline from the GovTech Edu report on July 31, 2024 to Google's global patch on October 20, 2024." width="840" height="340">
+          </div>
+          <figcaption class="diagram-hint">Swipe horizontally to inspect full diagram →</figcaption>
+        </figure>
+
+        <aside class="limits-note">
+          <p><strong>Scope &amp; takeaway:</strong> Affected Classic Application Load Balancers (<code>GFEv2</code>) over HTTP/2 <code>GET</code>—not all Google infrastructure—with execution risk concentrated in permissive parsers such as Go. Investigated with the GovTech Edu team and patched by Google; it underscored why cloud defenses need independent application and database monitoring rather than trusting edge logs alone.</p>
+        </aside>
+
+        <p class="case-link"><a href="https://medium.com/inadigital-edu/proactive-cloud-security-learning-from-google-cloud-armor-vulnerability-discovery-855d6b964f14" target="_blank" rel="noopener noreferrer">Read the full Cloud Armor case study on INA Digital Edu <span class="arrow" aria-hidden="true">↗</span></a></p>
+      </article>
+
+      <!-- 02: SHADOW -->
+      <article class="case-study" id="shadow" aria-labelledby="shadow-title">
+        <header class="case-header">
+          <div class="case-meta">
+            <span>02 · Data &amp; Systems Engineering</span>
+            <time datetime="2026-07-23">July 2026</time>
+          </div>
+          <h3 id="shadow-title">Querying 4.19 billion leaked-credential records on a 16 GB Mac Mini.</h3>
+          <p class="case-deck">Replacing a five-to-ten-hour scan over 2.6 TB of raw breach dumps with a sub-second lookup by defining the exact query contract before choosing a storage engine.</p>
+        </header>
+
+        <div class="case-prose">
+          <p>When an organization asks whether its people appear in stolen-credential dumps, it really needs answers to two distinct questions: <em>which exposed logins unlock our own websites</em> (service exposure), and <em>which of our employee email addresses leaked anywhere else</em> (identity exposure). Scanning 2.603 TB of raw text dumps on a rented server took five to ten hours per question. Disk space was elastic; the constraint that eliminated conventional search clusters was <strong>16 GB of soldered RAM</strong> on a Mac Mini already sitting on my desk—a ceiling where deduplicating 33 billion raw incoming lines against a 100 GB+ duplicate-lookup index in Elasticsearch would have thrashed disk for days.</p>
+          <p>Because the system only needed exact domain equality lookups—not free-text search or live edits—I built <strong>SHADOW</strong> as a write-once pipeline in Python over standard Unix external merge sort (<code>sort</code>, <code>comm</code>, <code>gzip</code>), tools designed to process datasets far larger than available RAM. Normalizing messy formats with a Public Suffix List (so addresses like <code>mail.client.co.id</code> group cleanly under <code>client.co.id</code>) and partitioning into <strong>256 master shards (114 GB)</strong> plus <strong>4,096 hash buckets per domain index (79 GB)</strong> collapsed 2.603 TB into <strong>193 GB</strong> holding <strong>4.19 billion canonical credential records</strong>. Compaction writes index updates <em>before</em> atomically replacing the master, so a mid-run crash fails toward visible, repairable duplicates rather than silent omissions. Queries open a single bucket file and never read the master, measuring <strong>0.38 seconds</strong> on one warm, single-threaded lookup.</p>
+        </div>
+
+        <figure class="case-diagram">
+          <div class="diagram-scroll" tabindex="0" aria-label="Scrollable Figure 2 diagram">
+            <img src="assets/art/shadow-engine.svg" alt="Architecture diagram of SHADOW separating the offline compaction path—2.603 TB raw dumps normalized and external-sorted 13.5x into Step 1 domain indexes (79 GB across 4,096 URL and 4,096 email buckets) written before Step 2 atomic replacement of 256 master shards (114 GB, 4.19 billion canonical records)—from the online query path, which reads directly from Step 1 buckets in 0.38 seconds warm without ever opening the 114 GB cold master." width="840" height="364" loading="lazy">
+          </div>
+          <figcaption class="diagram-hint">Swipe horizontally to inspect full diagram →</figcaption>
+        </figure>
+
+        <aside class="limits-note">
+          <p><strong>Scope &amp; honest limits:</strong> 4.19 billion counts canonical credential records, not distinct people; 0.38 seconds is one warm, single-threaded lookup on an ordinary domain, not a cold or tail-latency guarantee. The design trades away substring search and real-time ingestion, suffers bucket skew on huge providers like <code>gmail.com</code> (one 16.81 GB shard), and if rebuilt today, DuckDB over sorted Parquet is what I would benchmark first.</p>
+        </aside>
+
+        <p class="case-link"><a href="https://jo14.medium.com/precompute-dont-search-4-19-billion-leaked-credentials-in-0-38-seconds-ffa69365c1c4" target="_blank" rel="noopener noreferrer">Read “Precompute, Don’t Search” on Medium <span class="arrow" aria-hidden="true">↗</span></a></p>
+      </article>
+
+      <!-- 03: VigilX -->
+      <article class="case-study" id="vigilx" aria-labelledby="vigilx-title">
+        <header class="case-header">
+          <div class="case-meta">
+            <span>03 · VigilX (Side Project) · Founding Engineer</span>
+            <time datetime="2026-10-12">October 2026</time>
+          </div>
+          <h3 id="vigilx-title">Making AI-assisted security audits verifiable and crash-recoverable.</h3>
+          <p class="case-deck">Large language models can spot a real bug on one pass and walk right past it on the next—so the engineering challenge is the harness around the model.</p>
+        </header>
+
+        <div class="case-prose">
+          <p>Dumping a large repository into an AI model produces noisy, inconsistent results: attention degrades across irrelevant files, and sampling variance means identical runs explore different code paths. On <a href="https://www.vigilx.io/" target="_blank" rel="noopener noreferrer">VigilX</a> (our side project), I build an agent-assisted audit harness designed to turn probabilistic model calls into a repeatable research workflow—so a human researcher spends time validating genuine bugs rather than sifting hallucinations or restarting dropped jobs.</p>
+          <p>Before any model runs, static analysis maps the codebase and pairs it with an explicit threat model so each call inspects a focused <strong>5–10 KB slice</strong> (the target functions, callers, callees, and types) instead of the entire repo. Cheaper tiers explore candidates while verification gates check whether an attacker can actually reach the bug past existing safety checks, using tests, sanitizers, or fuzzers where applicable. A persistent ledger separates interrupted runs (<code>ERROR</code>) and unfinished checks (<code>PARTIAL</code>) from completed rejections (<code>INVALID</code>): in one documented pass where a wrapper authentication bug aborted 48 of 50 candidates before verification finished, carrying those retryable records forward rather than dropping them recovered a critical internal fund-loss candidate. Every surviving finding undergoes <strong>mandatory human review</strong> before reporting.</p>
+        </div>
+
+        <figure class="case-diagram">
+          <div class="diagram-scroll" tabindex="0" aria-label="Scrollable Figure 3 diagram">
+            <img src="assets/art/vigilx-harness.svg" alt="Workflow diagram of the VigilX audit harness: deterministic code map and threat model feed 5 to 10 KB scoped context slices into multi-gate verification and a persistent ledger with VALID, PARTIAL, ERROR, and INVALID states. Both PARTIAL and ERROR connect via a clean dashed retry bus back to scoped investigation with saved state, INVALID terminates, and VALID leads to a mandatory human review gate before reporting." width="840" height="356" loading="lazy">
+          </div>
+          <figcaption class="diagram-hint">Swipe horizontally to inspect full diagram →</figcaption>
+        </figure>
+
+        <aside class="limits-note">
+          <p><strong>Scope &amp; honest limits:</strong> VigilX is a side project and research aid—not an autonomous reporting system or truth oracle. The 48-candidate recovery illustrates preserving unfinished work across execution faults, not proof that a fresh rerun would have missed the bug. Models still exhibit sampling variance, miss cross-component bugs whose invariants fall outside the selected slice, and cannot settle complex logic flaws without executable checks; human review remains the final gate.</p>
+        </aside>
+
+        <p class="case-link">
+          <a href="https://jo14.medium.com/the-harness-is-the-economics-0f8a13bb8a9e" target="_blank" rel="noopener noreferrer">Read “The harness is the economics” on Medium <span class="arrow" aria-hidden="true">↗</span></a>
+          <span class="link-sep" aria-hidden="true">·</span>
+          <a href="https://www.vigilx.io/" target="_blank" rel="noopener noreferrer">Visit vigilx.io <span class="arrow" aria-hidden="true">↗</span></a>
+        </p>
+      </article>
+    </section>
+
+    <section class="wider-section" aria-labelledby="wider-heading">
+      <h2 id="wider-heading">Broader research &amp; defensive work</h2>
+      <div class="wider-grid">
+        <div class="wider-item">
+          <h3>Open-source vulnerability research</h3>
+          <p>Across wider human-assisted security research—not exclusively VigilX—my <a href="https://jo14.medium.com/the-harness-is-the-economics-0f8a13bb8a9e" target="_blank" rel="noopener noreferrer">October 2026 write-up</a> documents <strong>15+ security findings reported over six months</strong> in heavily audited open-source protocol and validator codebases, counting filed reports rather than accepted or paid bounties, including high-impact bugs alongside candid notes on recall and evaluation limits.</p>
+        </div>
+        <div class="wider-item">
+          <h3>Legacy cloud detection engineering</h3>
+          <p>Earlier at GovTech Edu, our team built practical threat detection across older cloud services under tight visibility and budget limits—correlating web request logs, database error codes, cloud security telemetry, and Linux system auditing (<code>auditd</code>). The team used those detections to uncover and fix multiple high-risk vulnerabilities, while testing simulated server-to-server attack detections inside a sandbox. <a href="https://medium.com/inadigital-edu/strategic-detection-engineering-enhancing-cloud-security-for-government-applications-46b50640511c" target="_blank" rel="noopener noreferrer">Read the 2023 write-up <span class="arrow" aria-hidden="true">↗</span></a></p>
+        </div>
       </div>
     </section>
 
-    <section class="page-section work page-width" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Research & engineering</h2>
-
-      <article class="story" aria-labelledby="vigilx-title">
-        <div class="story-copy">
-        <p class="story-kicker">VigilX · Founding engineer</p>
-        <h3 id="vigilx-title">A plausible answer is only the beginning.</h3>
-        <p>The hard part of my AI research has become deciding where the next model call will help: supplying missing evidence, retrying an interrupted investigation, or challenging a surviving claim. The article follows the system behind those decisions, where it still falls short, and why findings need human review.</p>
-        <p class="story-source"><a href="https://jo14.medium.com/the-harness-is-the-economics-0f8a13bb8a9e" target="_blank" rel="noopener noreferrer">The harness is the economics <span aria-hidden="true">↗</span></a><time datetime="2026-10-12">October 2026</time></p>
-        </div>
-        <div class="story-art art-vigilx" aria-hidden="true"><img src="assets/art/evidence.svg" alt="" width="480" height="360" loading="lazy"></div>
-      </article>
-
-      <article class="story" aria-labelledby="shadow-title">
-        <div class="story-copy">
-        <p class="story-kicker">SHADOW · Data engineering</p>
-        <h3 id="shadow-title">Why repeat the work on every search?</h3>
-        <p>SHADOW began with a narrower question: which two lookups did the system actually need? That decision shaped a design for <strong>4.19 billion canonical credential records</strong>—records of exposed login details—on a <strong>16 GB Mac Mini</strong>. One warm, single-threaded domain lookup took <strong>0.38 seconds</strong>. The article follows the design, the mistakes it exposed, and the limits that remain.</p>
-        <p class="story-source"><a href="https://jo14.medium.com/precompute-dont-search-4-19-billion-leaked-credentials-in-0-38-seconds-ffa69365c1c4" target="_blank" rel="noopener noreferrer">Precompute, Don’t Search <span aria-hidden="true">↗</span></a><time datetime="2026-07-23">July 2026</time></p>
-        </div>
-        <div class="story-art art-shadow" aria-hidden="true"><img src="assets/art/archive.svg" alt="" width="480" height="360" loading="lazy"></div>
-      </article>
-
-      <article class="story" aria-labelledby="armor-title">
-        <div class="story-copy">
-        <p class="story-kicker">Google Cloud Armor · Security investigation</p>
-        <h3 id="armor-title">A Google Cloud Armor firewall flaw, fixed worldwide.</h3>
-        <p>Cloud Armor’s logs made blocked and allowed requests look identical. After months of investigation, our team at GovTech Edu produced a reproducible report. Google confirmed the issue affecting <strong>Classic Application Load Balancers</strong> and released a <strong>global patch</strong>.</p>
-        <p class="story-source"><a href="https://medium.com/inadigital-edu/proactive-cloud-security-learning-from-google-cloud-armor-vulnerability-discovery-855d6b964f14" target="_blank" rel="noopener noreferrer">Read the Cloud Armor investigation <span aria-hidden="true">↗</span></a><time datetime="2024-11-04">November 2024</time></p>
-        </div>
-        <div class="story-art art-armor" aria-hidden="true"><img src="assets/art/boundary.svg" alt="" width="480" height="360" loading="lazy"></div>
-      </article>
-
-      <p class="research-summary">My <a href="https://jo14.medium.com/the-harness-is-the-economics-0f8a13bb8a9e" target="_blank" rel="noopener noreferrer">October 2026 research summary</a> covers <strong>15+ reported security findings over six months</strong>, including high-impact issues in heavily audited open-source codebases.</p>
-
-      <div class="additional-notes" id="writing" aria-labelledby="notes-title">
-        <h3 id="notes-title">Other writing</h3>
-        <ul class="notes-list">
-          <li><a href="https://blog.gopenai.com/llms-are-non-deterministic-your-security-pipeline-shouldnt-be-8e5185922e13" target="_blank" rel="noopener noreferrer">LLMs Are Non-Deterministic. Your Security Pipeline Shouldn’t Be. <span aria-hidden="true">↗</span></a><p>What needs to stay predictable when the model itself isn’t.</p><time datetime="2026-03-02">March 2026</time></li>
-          <li><a href="https://medium.com/inadigital-edu/strategic-detection-engineering-enhancing-cloud-security-for-government-applications-46b50640511c" target="_blank" rel="noopener noreferrer">Strategic Detection Engineering: Enhancing Cloud Security for Government Applications <span aria-hidden="true">↗</span></a><p>Working out what to watch when visibility and budget are both limited.</p><time datetime="2023-12-15">December 2023</time></li>
-        </ul>
+    <section class="writing-section" id="writing" aria-labelledby="writing-heading">
+      <div class="section-label-row">
+        <h2 id="writing-heading">Writing</h2>
+        <p>Five published essays and engineering postmortems, ordered newest first.</p>
       </div>
-    </section>
 
-    <section class="contact" id="elsewhere" aria-labelledby="contact-title">
-      <div class="page-width">
-      <h2 id="contact-title">Elsewhere<span>.</span></h2>
-      <p>Find my writing on Medium, projects on GitHub, or get in touch through LinkedIn.</p>
-      <div class="profile-links"><a href="https://github.com/jjoelk" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/jeremyahjoel" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://jo14.medium.com/" target="_blank" rel="noopener noreferrer">More writing on Medium</a></div>
-      </div>
+      <ul class="writing-list">
+        <li>
+          <a href="https://jo14.medium.com/the-harness-is-the-economics-0f8a13bb8a9e" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-10-12">Oct 2026</time>
+            <span class="writing-title">
+              The harness is the economics <span class="arrow" aria-hidden="true">↗</span>
+              <span class="writing-note">Call-layer economics, failure taxonomy, and recovery records across ~44,000 logged audit attempts.</span>
+            </span>
+            <span class="writing-venue">Medium</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://jo14.medium.com/precompute-dont-search-4-19-billion-leaked-credentials-in-0-38-seconds-ffa69365c1c4" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-07-23">Jul 2026</time>
+            <span class="writing-title">
+              Precompute, Don’t Search: 4.19 Billion Leaked Credentials in 0.38 Seconds <span class="arrow" aria-hidden="true">↗</span>
+              <span class="writing-note">Why 16 GB RAM ruled out Elasticsearch, plus byte-order shard corruption and recovery.</span>
+            </span>
+            <span class="writing-venue">Medium</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://blog.gopenai.com/llms-are-non-deterministic-your-security-pipeline-shouldnt-be-8e5185922e13" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-03-02">Mar 2026</time>
+            <span class="writing-title">
+              LLMs Are Non-Deterministic. Your Security Pipeline Shouldn’t Be. <span class="arrow" aria-hidden="true">↗</span>
+              <span class="writing-note">Scoped code context, multi-tier model routing, and strict structured-output parsing.</span>
+            </span>
+            <span class="writing-venue">GoPenAI</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://medium.com/inadigital-edu/proactive-cloud-security-learning-from-google-cloud-armor-vulnerability-discovery-855d6b964f14" target="_blank" rel="noopener noreferrer">
+            <time datetime="2024-11-04">Nov 2024</time>
+            <span class="writing-title">
+              Proactive Cloud Security: Learning from Google Cloud Armor Vulnerability Discovery <span class="arrow" aria-hidden="true">↗</span>
+              <span class="writing-note">Cross-layer debugging from identical Cloud Logs to Google’s global Cloud Armor patch.</span>
+            </span>
+            <span class="writing-venue">INA Digital Edu</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://medium.com/inadigital-edu/strategic-detection-engineering-enhancing-cloud-security-for-government-applications-46b50640511c" target="_blank" rel="noopener noreferrer">
+            <time datetime="2023-12-15">Dec 2023</time>
+            <span class="writing-title">
+              Strategic Detection Engineering: Enhancing Cloud Security for Government Applications <span class="arrow" aria-hidden="true">↗</span>
+              <span class="writing-note">Correlating GCP request logs, database error codes, Security Command Center, and Linux auditd.</span>
+            </span>
+            <span class="writing-venue">INA Digital Edu</span>
+          </a>
+        </li>
+      </ul>
     </section>
   </main>
 
-  <footer class="site-footer page-width"><p>© 2026 Jeremyah Joel</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+  <footer class="site-footer page-width" id="links">
+    <div class="footer-links">
+      <a href="https://github.com/jjoelk" target="_blank" rel="noopener noreferrer">GitHub <span class="handle">@jjoelk</span></a>
+      <a href="https://jo14.medium.com/" target="_blank" rel="noopener noreferrer">Medium <span class="handle">jo14.medium.com</span></a>
+      <a href="https://www.vigilx.io/" target="_blank" rel="noopener noreferrer">VigilX <span class="handle">vigilx.io</span></a>
+      <a href="https://www.linkedin.com/in/jeremyahjoel" target="_blank" rel="noopener noreferrer">LinkedIn <span class="handle">/in/jeremyahjoel</span></a>
+    </div>
+    <div class="footer-meta">
+      <p>© 2026 Jeremyah Joel</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
 </body>
 </html>
